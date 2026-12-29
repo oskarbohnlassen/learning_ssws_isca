@@ -2,7 +2,7 @@ import numpy as np
 import os
 from isca import DryCodeBase, DiagTable, Experiment, Namelist, GFDL_BASE
 
-NCORES = 16 # 16 cores is default
+NCORES = 32 # 32 cores 
 RESOLUTION = 'T42', 60  # T42 horizontal resolution, 60 levels in pressure is default
 
 # a CodeBase can be a directory on the computer,
@@ -29,8 +29,8 @@ inputfile1 = 'q6m2y45l800u200' # INCLUDE THIS FOR HEATING
 #inputpath2 = 'input/asymmetry/'  # INCLUDE THIS FOR TOPOGRAPHY
 #inputfile2 = 'h4000m2l25u65' # INCLUDE THIS FOR TOPOGRAPHY
 
-#exp_name = 'Oskar_data_generation_large_run_'+inputfile1+'_L60' # experiment name for ssw run
-exp_name = 'Oskar_data_generation_large_run_no_ssw_L60' # experiment name for no ssw run
+exp_name = 'Oskar_data_generation_very_large_'+inputfile1+'_L60' # experiment name for ssw run
+#exp_name = 'Oskar_data_generation_large_run_no_ssw_L60' # experiment name for no ssw run
 exp = Experiment(exp_name, codebase=cb)
 
 exp.inputfiles = [os.path.join(GFDL_BASE,inputpath1+inputfile1+'.nc')] #,\ # INCLUDE THIS FOR HEATING
@@ -117,8 +117,8 @@ namelist = Namelist({
         'sponge_flag': True,      # sponge layer for simple damping in upper levels
 
         # variables for including heating
-      #  'local_heating_option': 'from_file', # INCLUDE THIS FOR HEATING ---> Stephen says to kill ssws comment out
-      #  'local_heating_file': inputfile1 # INCLUDE THIS FOR HEATING ---> Stephen says to kill ssws comment out
+        'local_heating_option': 'from_file', # INCLUDE THIS FOR HEATING ---> Stephen says to kill ssws comment out
+        'local_heating_file': inputfile1 # INCLUDE THIS FOR HEATING ---> Stephen says to kill ssws comment out
     },
 
     'diag_manager_nml': {

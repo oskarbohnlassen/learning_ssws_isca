@@ -4,7 +4,7 @@
 
 #-----------------------------------------------------------------------------------------------------
 hostname=`hostname`
-ppdir=./                 # path to directory containing the tool for combining distributed diagnostic output files
+ppdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)" # directory containing the combine tool
 #-----------------------------------------------------------------------------------------------------
 
 
@@ -14,7 +14,7 @@ source $GFDL_BASE/src/extra/env/$GFDL_ENV
 netcdf_flags=`nc-config --cflags --libs`
 #--------------------------------------------------------------------------------------------------------
 # compile combine tool
-#cd $ppdir
+cd "$ppdir"
 $CC -O -c mppnccombine.c $netcdf_flags
 if [ $? != 0 ]; then
     echo "ERROR: could not compile combine tool"

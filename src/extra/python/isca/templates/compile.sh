@@ -20,13 +20,13 @@ executable={{ executable_name }}
 
 netcdf_flags=`nf-config --fflags --flibs`
 
-ulimit -s unlimited # Set stack size to unlimited
+ulimit -s unlimited 2>/dev/null || true # Set stack size to unlimited where permitted
 export MALLOC_CHECK_=0
 
 # 3. compile the mppncombine tool if it hasn't yet been done.
 if [ ! -e "{{ execdir }}/mppnccombine.x" ]; then
   echo "Compiling postprocessing tools"
-  cd $ppdir
+  cd $ppdir || cd "${GFDL_BASE}/postprocessing"
   ./compile_mppn.sh
   # cc -O -c `nc-config --cflags` mppnccombine.c
   # if [ $? != 0 ]; then

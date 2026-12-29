@@ -18,6 +18,7 @@ NETCDF_LIBS = `nf-config --fflags  --flibs`
 
 FFLAGS = $(CPPFLAGS) $(NETCDF_LIBS) -cpp -fcray-pointer \
           -O2 -ffree-line-length-none -fno-range-check \
+           -fallow-invalid-boz -fallow-argument-mismatch \
            -fdefault-real-8 -fdefault-double-8
 
 FC = $(F90)
