@@ -1,3 +1,15 @@
+# Isca code for the SSW simulation data
+
+This repository holds the exact Isca code and settings used to generate the
+simulation data in the accompanying paper on learning sudden stratospheric
+warmings from Isca simulations. See [PROVENANCE.md](PROVENANCE.md) for where
+the code comes from, how the data were generated, and the file and line where
+each model parameter is set.
+
+The original Isca README follows.
+
+---
+
 <h1 align="center">
   <a href="https://execlim.github.io/Isca">
    <img src="docs/source/_static/isca_logo_large.png" alt="Isca" width="300"></a><br>
